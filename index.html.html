@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pares craneales | Aula interactiva</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d33;--panel2:#1b2945;--ink:#f4f7ff;--muted:#aab7d1;--cyan:#69e2df;--violet:#a995ff;--pink:#ff8fb3;--gold:#ffd477;--green:#75e0ad;--red:#ff8292;--line:#2b3b5c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1c2b4b 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#29204c 0,transparent 30%),var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:26px 20px 60px}.hero{padding:34px 0 24px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(2.2rem,5vw,4.5rem);line-height:1.02;letter-spacing:-.055em;margin:12px 0}h1 span{color:var(--cyan)}
+.lead{color:var(--muted);max-width:660px;font-size:1.05rem}.hero-card{border:1px solid var(--line);background:linear-gradient(145deg,#1b2b49dd,#171b36dd);border-radius:24px;padding:22px;box-shadow:0 20px 60px #0005}
+.hero-card strong{font-size:2.4rem;display:block;line-height:1.1}.hero-card small{color:var(--muted)}
+.progress-track{height:9px;background:#283754;border-radius:20px;overflow:hidden;margin:15px 0 8px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .3s}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px}.tab,button{border:0;cursor:pointer;font:inherit;font-weight:750;transition:.18s}
+.tab{padding:11px 16px;border-radius:13px;background:#18243b;color:var(--muted);border:1px solid var(--line)}.tab.active{background:var(--cyan);color:#081323;border-color:var(--cyan)}
+.panel{display:none}.panel.active{display:block}.card{background:linear-gradient(145deg,#17233b,#121a2d);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:16px;box-shadow:0 12px 32px #0002}
+h2{font-size:1.55rem;margin:0 0 7px;letter-spacing:-.025em}h3{margin:0 0 8px}.sub{color:var(--muted);margin:0 0 18px}.tag{display:inline-flex;align-items:center;padding:5px 10px;border-radius:99px;font-size:.75rem;font-weight:800;background:#243652;color:var(--cyan);margin:3px 4px 3px 0}
+.btn{padding:11px 16px;border-radius:12px;background:var(--cyan);color:#071522}.btn.secondary{background:#273653;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spacer{flex:1}
+select,input{background:#0e1729;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+.flash-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}.flash{min-height:260px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#21375b,#191f3a);border:1px solid #425579;border-radius:22px;padding:25px;cursor:pointer;position:relative;overflow:hidden}.flash:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#69e2df12;right:-70px;top:-75px}.flash .number{font-size:.85rem;color:var(--cyan);font-weight:900;letter-spacing:.1em}.flash .big{font-size:clamp(1.8rem,4vw,3rem);font-weight:850;line-height:1.1;margin:16px 0}.flash .hint{color:var(--muted);font-size:.9rem}.flash .answer{font-size:1.05rem;color:#dce8ff;white-space:pre-line}
+.quiz-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.question{font-size:1.35rem;font-weight:800;margin:20px 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{text-align:left;padding:15px;border-radius:14px;background:#1d2b46;border:1px solid #34496c;color:var(--ink)}.choice:hover{border-color:var(--cyan);transform:translateY(-1px)}.choice.correct{border-color:var(--green);background:#153b36}.choice.wrong{border-color:var(--red);background:#402333}.feedback{margin-top:15px;padding:14px;border-radius:13px;background:#202e49;color:#dbe6fa;display:none}.feedback.show{display:block}.feedback.good{border:1px solid #3b9d79}.feedback.bad{border:1px solid #bd6377}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.match-col{display:grid;gap:9px}.match-item{padding:13px;border-radius:12px;background:#1d2b46;border:1px solid var(--line);color:var(--ink);text-align:left}.match-item.selected{border-color:var(--gold);background:#3b3422}.match-item.done{opacity:.5;text-decoration:line-through}.table-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.table-scroll{overflow:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;min-width:1050px;width:100%;font-size:.88rem}th{background:#233654;color:var(--cyan);text-align:left;position:sticky;top:0}td,th{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:hover{background:#1c2a43}.roman{font-weight:900;color:var(--gold);white-space:nowrap}
+.memory-box{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.memory-box div{padding:16px;background:#1b2945;border-radius:14px}.memory-box b{display:block;color:var(--cyan);font-size:1.3rem}.tiny{font-size:.82rem;color:var(--muted)}.score{font-size:2rem;font-weight:900;color:var(--gold)}.pill{padding:5px 9px;border-radius:99px;background:#263754;color:var(--muted);font-size:.8rem}
+footer{color:#8190ad;text-align:center;font-size:.82rem;padding:22px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.flash-wrap,.choices,.match-grid,.memory-box{grid-template-columns:1fr}.wrap{padding:18px 13px 40px}.card{padding:17px}.flash{min-height:220px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div><div class="eyebrow">Neuroanatomía · aprendizaje activo</div><h1>Los 12 pares<br><span>craneales</span></h1>
+ <p class="lead">No te limites a releer la tabla. Practica recordar, relacionar y distinguir cada par. La página mezcla tarjetas, preguntas con retroalimentación y ejercicios de asociación.</p></div>
+ <div class="hero-card"><small>Tu avance de estudio</small><strong id="mastered">0 / 12</strong><div class="progress-track"><div class="progress-fill" id="progress"></div></div><small id="progressText">Marca los pares que ya puedes recordar sin ayuda.</small></div>
+</header>
+<nav class="tabs">
+ <button class="tab active" data-tab="ruta">Ruta de estudio</button><button class="tab" data-tab="cards">Tarjetas</button><button class="tab" data-tab="quiz">Quiz</button><button class="tab" data-tab="match">Asociaciones</button><button class="tab" data-tab="tabla">Tabla completa</button>
+</nav>
+
+<section class="panel active" id="ruta">
+ <div class="card"><span class="tag">Estrategia 1 · organización</span><h2>Primero construye el mapa mental</h2><p class="sub">Aprende el patrón general antes de memorizar los detalles. Después usa las actividades para recuperar la información sin verla.</p>
+ <div class="memory-box">
+ <div><b>I · II</b><strong>Olfato y visión</strong><p class="tiny">Los dos primeros pares se relacionan con sentidos especiales.</p></div>
+ <div><b>III · IV · VI</b><strong>Movimientos oculares</strong><p class="tiny">Tres pares participan en el movimiento del ojo. El III también tiene función parasimpática.</p></div>
+ <div><b>V · VII</b><strong>Cara</strong><p class="tiny">Sensibilidad facial y masticación (V), expresión facial (VII).</p></div>
+ <div><b>VIII</b><strong>Equilibrio y audición</strong><p class="tiny">Recuerda sus dos ramas: vestibular y coclear.</p></div>
+ <div><b>IX · X</b><strong>Faringe y vísceras</strong><p class="tiny">Deglución, fonación y funciones parasimpáticas aparecen en este grupo.</p></div>
+ <div><b>XI · XII</b><strong>Cuello y lengua</strong><p class="tiny">XI mueve cuello y hombros. XII mueve la lengua.</p></div>
+ </div></div>
+ <div class="card"><span class="tag">Estrategia 2 · práctica de recuperación</span><h2>Una sesión de 15 minutos</h2>
+ <ol><li><b>3 min:</b> recorre las tarjetas e intenta responder antes de voltearlas.</li><li><b>7 min:</b> contesta el quiz. Lee la explicación aunque aciertes.</li><li><b>3 min:</b> relaciona nombres, orígenes y funciones.</li><li><b>2 min:</b> vuelve a estudiar únicamente los que fallaste.</li></ol>
+ <p class="tiny">Consejo: distribuye las sesiones. Repasa hoy, mañana y unos días después. Recordar con esfuerzo y volver a intentarlo más tarde ayuda más que leer la misma lista muchas veces seguidas.</p>
+ <button class="btn" onclick="switchTab('cards')">Empezar con tarjetas →</button></div>
+ <div class="card"><span class="tag">Estrategia 3 · clasificación</span><h2>La regla sensitivo, motor o mixto</h2><p class="sub">Como primera aproximación para orientarte:</p>
+ <p><b>Sensitivos:</b> I, II y VIII.</p><p><b>Motores:</b> III, IV, VI, XI y XII.</p><p><b>Mixtos:</b> V, VII, IX y X.</p>
+ <p class="tiny">Esta clasificación resume el tipo principal de nervio. Algunas funciones concretas también pueden ser parasimpáticas, como se indica en tu tabla.</p></div>
+</section>
+
+<section class="panel" id="cards">
+ <div class="card"><div class="row"><div><span class="tag">Recuerdo activo</span><h2>Tarjetas de estudio</h2><p class="sub">Lee la pregunta, intenta responder en voz alta y después revela la información.</p></div><div class="spacer"></div><select id="cardField"><option value="name">Nombre → función</option><option value="function">Función → nombre</option><option value="real">Origen real</option><option value="apparent">Origen aparente</option><option value="foramen">Orificio</option></select></div>
+ <div class="flash-wrap"><div class="flash" id="flash" onclick="flipCard()"><div><div class="number" id="cardNum">PAR I</div><div class="big" id="cardPrompt">Olfatorio</div><div class="hint" id="cardHint">Toca la tarjeta para revelar</div></div><div class="answer" id="cardAnswer" style="display:none"></div></div>
+ <div><h3>Tu recuerdo</h3><p class="sub">Después de revelar, evalúa qué tan bien lo recordaste.</p><div class="row"><button class="btn secondary" onclick="rateCard(false)">Necesito repasarlo</button><button class="btn" onclick="rateCard(true)">Lo recordé</button></div><p class="tiny" id="cardCount">Tarjeta 1 de 12</p><div class="row" style="margin-top:20px"><button class="btn secondary" onclick="prevCard()">← Anterior</button><button class="btn secondary" onclick="nextCard()">Siguiente →</button><button class="btn secondary" onclick="shuffleCards()">Mezclar</button></div></div></div></div>
+</section>
+
+<section class="panel" id="quiz">
+ <div class="card"><div class="quiz-head"><div><span class="tag">Práctica de recuperación</span><h2>Quiz de pares craneales</h2></div><div class="pill" id="qCount">Pregunta 1</div></div>
+ <p class="sub">Las preguntas se mezclan. Responde primero y revisa la explicación inmediata.</p>
+ <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
+ <div class="question" id="question">¿Qué par craneal se encarga del olfato?</div><div class="choices" id="choices"></div><div class="feedback" id="feedback"></div>
+ <div class="row" style="margin-top:18px"><span class="score" id="quizScore">0</span><span class="tiny">aciertos</span><div class="spacer"></div><button class="btn secondary" id="restartQuiz" onclick="startQuiz()">Reiniciar quiz</button><button class="btn" id="nextQ" onclick="nextQuestion()" disabled>Siguiente →</button></div>
+ </div>
+</section>
+
+<section class="panel" id="match">
+ <div class="card"><span class="tag">Asociación y discriminación</span><h2>Une el par con su función</h2><p class="sub">Selecciona una opción de cada columna. Intenta completar las seis parejas sin consultar la tabla.</p>
+ <div class="match-grid"><div class="match-col" id="matchLeft"></div><div class="match-col" id="matchRight"></div></div><p id="matchFeedback" class="feedback"></p><div class="row" style="margin-top:16px"><span id="matchScore" class="pill">0 de 6 parejas</span><div class="spacer"></div><button class="btn secondary" onclick="startMatch()">Volver a mezclar</button></div></div>
+</section>
+
+<section class="panel" id="tabla">
+ <div class="card"><span class="tag">Material de referencia</span><h2>Tabla completa de los 12 pares</h2><p class="sub">Esta tabla conserva la información y los términos de tu PDF. Puedes buscar por número, nombre, origen o función.</p>
+ <div class="table-tools"><input id="searchTable" type="search" placeholder="Buscar en la tabla…" oninput="renderTable()"><select id="typeFilter" onchange="renderTable()"><option value="all">Todos los pares</option><option value="sensitivo">Sensitivos</option><option value="motor">Motores</option><option value="mixto">Mixtos</option></select></div>
+ <div class="table-scroll"><table><thead><tr><th>N.º</th><th>Nombre</th><th>Origen real</th><th>Origen aparente</th><th>Orificio de salida o entrada</th><th>Funciones</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+ <p class="tiny" style="margin-top:12px">Nota: el contenido se transcribió de la tabla proporcionada. Si tu docente maneja una nomenclatura específica, prioriza la de sus materiales para el examen.</p></div>
+</section>
+<footer>Hecho para estudiar, no solo para leer. Repite las preguntas hasta poder explicarlas sin mirar.</footer>
+</div>
+<script>
+const nerves=[
+{n:"I",name:"Olfatorio",type:"sensitivo",real:"Raíces nerviosas de la mucosa nasal",apparent:"Bulbo olfatorio",foramen:"Entrada: Celdillas del etmoides (lámina cribosa)",func:"Oler (tiene relación con el sistema lentiforme para alertar mediante el olor; el estímulo llega al giro olfatorio)."},
+{n:"II",name:"Oftalmico",type:"sensitivo",real:"Células ganglionares (retina)",apparent:"Nervio óptico un poco antes del quiasma",foramen:"Entrada: Hendidura esfenoidal",func:"Ver (las células ganglionares captan la visión y los conos/bastones los colores)."},
+{n:"III",name:"Oculomotor",type:"motor",real:"Núcleo del motor ocular común",apparent:"Surco interpeduncular",foramen:"Salida: Hendidura esfenoidal",func:"Motora: Todos los movimientos del ojo excepto lateral y hacia abajo. Parasimpática (Edinger-Westphal): Acomodo del músculo ciliar a los cambios de luz."},
+{n:"IV",name:"Patético / Troclear",type:"motor",real:"Núcleo del IV par en el mesencéfalo",apparent:"Válvula de Vieussens",foramen:"Salida: Hendidura esfenoidal",func:"Movimiento ocular hacia abajo y lateral (hacia afuera)."},
+{n:"V",name:"Trigémino",type:"mixto",real:"Sensitivos: Núcleo espinal, núcleo mesencefálico, núcleo pontino. Núcleo motor masticador: Ganglio de Gasser (V1 oftálmica, V2 maxilar, V3 mandibular).",apparent:"Protuberancia",foramen:"Sensitiva: V1 (Oftálmico): Fisura orbitaria; V2 (Maxilar): Agujero redondo; V3 (Mandibular): Agujero oval. Motora: Hendidura esfenoidal y Agujero Redondo",func:"Sensibilidad de la cara y masticación"},
+{n:"VI",name:"Motor ocular externo / Abducens",type:"motor",real:"Núcleo del abducens (en la protuberancia a nivel de la eminencia redonda)",apparent:"Hendidura bulbo protuberancial hacia la parte central, por arriba de las pirámides",foramen:"Salida: Hendidura esfenoidal",func:"Movimiento ocular hacia el exterior (abducción)."},
+{n:"VII",name:"Facial",type:"mixto",real:"Protuberancia por delante del núcleo del VIII par",apparent:"Surco bulboprotuberancial por arriba de las olivas",foramen:"Salida: Agujero estilomastoideo",func:"Motora: Músculos de la cara. Sensorial: 2/3 anteriores de la lengua. Parasimpática: Glándulas lagrimal y salival."},
+{n:"VIII",name:"Vestibulococlear",type:"sensitivo",real:"Vestibular: Células ciliadas (sáculo, utrículo y ampolla). Coclear: Células ciliadas (órgano de Corti)",apparent:"Surco bulboprotuberancial externo al VII par, por arriba de la oliva",foramen:"Salida: Conducto auditivo interno",func:"Equilibrio (rama vestibular) y audición (rama coclear)."},
+{n:"IX",name:"Glosofaríngeo",type:"mixto",real:"Ganglio de Ehrenritter",apparent:"Surco retroolivar a nivel del bulbo",foramen:"Salida: Orificio yugular",func:"Sensitiva: Tercio posterior de la lengua (sabor amargo). Motora: Músculos estilofaríngeo y estilogloso. Parasimpática: Glándulas salivales, incluyendo las parótidas."},
+{n:"X",name:"Vago",type:"mixto",real:"Núcleo del tracto solitario; Núcleo propio del dorsal del vago; Núcleo ambiguo",apparent:"Surco retroolivar abajo del IX par",foramen:"Salida: Orificio yugular",func:"Motora: Hablar, emitir sonidos (fonación), velo del paladar, úvula y reflejo nauseoso. Parasimpática: Funcionamiento y movimiento de órganos con músculo liso (vísceras)."},
+{n:"XI",name:"Espinal",type:"motor",real:"Núcleo ambiguo; Núcleo espinal accesorio",apparent:"Cara lateral de la médula (múltiples raíces)",foramen:"Salida: Orificio yugular",func:"Movimiento del cuello (músculos esternocleidomastoideo y trapecio)."},
+{n:"XII",name:"Hipogloso",type:"motor",real:"Núcleo del hipogloso",apparent:"Surco entre la oliva y la pirámide, en el bulbo (surco preolivar)",foramen:"Salida: Agujero condíleo anterior",func:"Mover la lengua."}
+];
+const $=id=>document.getElementById(id);let mastered=new Set(),deck=[...nerves],ci=0,flipped=false,quiz=[],qi=0,score=0,answered=false,matchPairs=[],leftPick=null,rightPick=null,matched=new Set();
+function switchTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='tabla')renderTable()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+function updateProgress(){$('mastered').textContent=`${mastered.size} / 12`;$('progress').style.width=(mastered.size/12*100)+'%';$('progressText').textContent=mastered.size===12?'¡Todos marcados! Haz un repaso final para comprobarlo.':`${12-mastered.size} pares por dominar.`}
+function cardContent(x){let f=$('cardField').value;let prompts={name:[x.name,x.func],function:[x.func,`${x.n} · ${x.name}`],real:[`¿Cuál es el origen real del ${x.n} par (${x.name})?`,x.real],apparent:[`¿Cuál es el origen aparente del ${x.n} par (${x.name})?`,x.apparent],foramen:[`¿Por dónde entra o sale el ${x.n} par (${x.name})?`,x.foramen]};return prompts[f]}
+function drawCard(){let x=deck[ci],c=cardContent(x);flipped=false;$('cardNum').textContent=`PAR ${x.n} · ${x.type.toUpperCase()}`;$('cardPrompt').textContent=c[0];$('cardHint').textContent='Piensa la respuesta antes de revelar';$('cardAnswer').style.display='none';$('cardAnswer').textContent=c[1];$('cardCount').textContent=`Tarjeta ${ci+1} de ${deck.length}`;}
+function flipCard(){flipped=!flipped;$('cardAnswer').style.display=flipped?'block':'none';$('cardHint').textContent=flipped?'Respuesta':'Piensa la respuesta antes de revelar'}
+function nextCard(){ci=(ci+1)%deck.length;drawCard()}function prevCard(){ci=(ci-1+deck.length)%deck.length;drawCard()}
+function rateCard(ok){let n=deck[ci].n;if(ok)mastered.add(n);else mastered.delete(n);updateProgress();nextCard()}
+function shuffleCards(){deck.sort(()=>Math.random()-.5);ci=0;drawCard()}
+$('cardField').addEventListener('change',drawCard);drawCard();
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startQuiz(){quiz=[];score=0;qi=0;answered=false;let pool=shuffle(nerves);pool.forEach(x=>{let field=['name','func','real','apparent','foramen'][Math.floor(Math.random()*5)];let prompt,correct;if(field==='name'){prompt=`¿Qué función corresponde al ${x.n} par, ${x.name}?`;correct=x.func}else if(field==='func'){prompt=`¿Qué par craneal se relaciona con esta función: “${x.func}”?`;correct=`${x.n} · ${x.name}`}else if(field==='real'){prompt=`¿Cuál es el origen real del ${x.n} par (${x.name})?`;correct=x.real}else if(field==='apparent'){prompt=`¿Cuál es el origen aparente del ${x.n} par (${x.name})?`;correct=x.apparent}else{prompt=`¿Cuál es el orificio de entrada o salida del ${x.n} par (${x.name})?`;correct=x.foramen}
+let distractors=shuffle(nerves.filter(y=>y.n!==x.n).map(y=>field==='name'?y.func:field==='func'?`${y.n} · ${y.name}`:y[field])).slice(0,3);quiz.push({prompt,correct,opts:shuffle([correct,...distractors])})});renderQuestion()}
+function renderQuestion(){let q=quiz[qi];answered=false;$('qCount').textContent=`Pregunta ${qi+1} de ${quiz.length}`;$('quizProgress').style.width=(qi/quiz.length*100)+'%';$('question').textContent=q.prompt;$('choices').innerHTML='';$('feedback').className='feedback';$('feedback').textContent='';$('nextQ').disabled=true;$('nextQ').textContent=qi===quiz.length-1?'Ver resultado':'Siguiente →';q.opts.forEach(o=>{let b=document.createElement('button');b.className='choice';b.textContent=o;b.onclick=()=>answer(o,b);$('choices').appendChild(b)});$('quizScore').textContent=score}
+function answer(o,btn){if(answered)return;answered=true;let q=quiz[qi],good=o===q.correct;document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b.textContent===q.correct)b.classList.add('correct')});if(!good)btn.classList.add('wrong');if(good)score++;$('quizScore').textContent=score;$('feedback').className='feedback show '+(good?'good':'bad');$('feedback').innerHTML=(good?'✓ Correcto. ':'✕ No exactamente. ')+`<b>Respuesta:</b> ${q.correct}`;$('nextQ').disabled=false}
+function nextQuestion(){if(qi<quiz.length-1){qi++;renderQuestion()}else{$('question').textContent=`Terminaste: ${score} de ${quiz.length} aciertos`;let pct=Math.round(score/quiz.length*100);$('choices').innerHTML=`<div class="card" style="grid-column:1/-1"><div class="score">${pct}%</div><h3>${pct>=85?'Muy buen dominio':pct>=65?'Vas avanzando':'Toca reforzar algunos conceptos'}</h3><p>Revisa las respuestas que te costaron y vuelve a intentarlo. La meta es poder explicar el porqué, no solo reconocer la opción.</p></div>`;$('feedback').className='feedback';$('quizProgress').style.width='100%';$('nextQ').disabled=true;$('nextQ').textContent='Quiz terminado'}}
+startQuiz();
+const matchData=[['I · Olfatorio','Oler'],['II · Oftálmico','Ver'],['V · Trigémino','Sensibilidad de la cara y masticación'],['VII · Facial','Músculos de la cara y 2/3 anteriores de la lengua'],['VIII · Vestibulococlear','Equilibrio y audición'],['XII · Hipogloso','Mover la lengua']];
+function startMatch(){matchPairs=shuffle(matchData);matched.clear();leftPick=null;rightPick=null;$('matchLeft').innerHTML='';$('matchRight').innerHTML='';shuffle(matchData).forEach((p,i)=>{let b=document.createElement('button');b.className='match-item';b.textContent=p[0];b.onclick=()=>pickMatch('l',p[0],b);$('matchLeft').appendChild(b)});shuffle(matchData).forEach(p=>{let b=document.createElement('button');b.className='match-item';b.textContent=p[1];b.onclick=()=>pickMatch('r',p[1],b);$('matchRight').appendChild(b)});$('matchFeedback').className='feedback';$('matchFeedback').textContent='';updateMatch()}
+function pickMatch(side,val,btn){if(btn.classList.contains('done'))return;document.querySelectorAll(side==='l'?'#matchLeft .match-item':'#matchRight .match-item').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');if(side==='l')leftPick={val,btn};else rightPick={val,btn};if(leftPick&&rightPick){let pair=matchData.find(p=>p[0]===leftPick.val);if(pair&&pair[1]===rightPick.val){leftPick.btn.classList.add('done');rightPick.btn.classList.add('done');matched.add(pair[0]);$('matchFeedback').className='feedback show good';$('matchFeedback').textContent='¡Bien! Asociación correcta.'}else{$('matchFeedback').className='feedback show bad';$('matchFeedback').textContent='No coinciden. Intenta relacionar el nombre con su función principal.'}leftPick.btn.classList.remove('selected');rightPick.btn.classList.remove('selected');leftPick=null;rightPick=null;updateMatch()}}
+function updateMatch(){$('matchScore').textContent=`${matched.size} de 6 parejas`;if(matched.size===6){$('matchFeedback').className='feedback show good';$('matchFeedback').textContent='¡Completaste todas las asociaciones! Ahora intenta decir también su número romano sin mirar.'}}
+startMatch();
+function renderTable(){let q=$('searchTable').value.toLowerCase(),f=$('typeFilter').value;$('tableBody').innerHTML='';nerves.filter(x=>(f==='all'||x.type===f)&&[x.n,x.name,x.real,x.apparent,x.foramen,x.func].join(' ').toLowerCase().includes(q)).forEach(x=>{let tr=document.createElement('tr');[x.n,x.name,x.real,x.apparent,x.foramen,x.func].forEach((v,i)=>{let td=document.createElement('td');td.textContent=v;if(i===0)td.className='roman';tr.appendChild(td)});$('tableBody').appendChild(tr)})}
+renderTable();updateProgress();
+</script>
+</body></html>
